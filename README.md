@@ -5,12 +5,12 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-pytest-0A9EDC.svg)](tests/)
 
-A machine learning system that predicts whether a student will **Graduate**,
-remain **Enrolled**, or **Dropout**, using enrollment demographics,
-socio-economic factors, and 1st/2nd semester academic performance — with an
-interactive dashboard for scoring individual students or entire cohorts,
-**SHAP-based explanations** for every prediction, a continuous **0-100 risk
-score**, and **AI-generated intervention plans** for teachers.
+A three-class student-outcome classification case study that predicts **Graduate**,
+**Enrolled**, or **Dropout** using demographic, socio-economic and first-/second-semester
+academic records. It includes a Streamlit dashboard, SHAP explanations, a 0–100
+model-derived risk score and optional AI-assisted advising text. Because the model
+uses second-semester results, it is a retrospective outcome-classification exercise,
+not an enrollment-time or early-semester warning system.
 
 > Built on a **real, peer-reviewed dataset** of 4,424 students from a Portuguese
 > higher-education institution (UCI Machine Learning Repository).
@@ -53,7 +53,10 @@ No public hosted demo is currently published. Follow the local installation and 
 Academic dropout is costly for students, institutions, and society — but the
 warning signs (declining grades, unpaid tuition, low course-completion ratio)
 are often visible in institutional data long before a student formally
-withdraws. This project turns that data into an **early-warning tool**:
+withdraws. This project demonstrates **retrospective student-outcome classification** using the
+UCI dataset. It is not a validated early-warning system: the feature set includes
+first- and second-semester academic performance, so predictions may only be made
+once those records are available.
 
 - Score a **single student** interactively through a form
 - Score an **entire cohort** by uploading a CSV
@@ -377,12 +380,18 @@ API key to pass).
   should be validated before use.
 - The dataset reflects one point in time; enrollment policies, courses, and
   economic conditions change, so periodic retraining is recommended.
-- Predictions are **decision support**, not a substitute for academic
-  advisors — they should inform, not automate, decisions that affect a
-  student's academic standing, funding, or enrollment.
+- The feature set includes first- and second-semester academic results. The model
+  therefore cannot be described as an enrollment-time or early-semester predictor.
+  A genuine early-warning model would need a defined prediction date and only
+  information available before that date.
+- Predictions are **experimental decision support**, not a substitute for academic
+  advisors. Do not use the score to deny admission, funding, progression or support;
+  any student-facing action requires human review, context and a fair process.
 - Class imbalance (Enrolled is the minority class) means recall for that
   class is lower than for Dropout/Graduate — see the confusion matrix in the
   **Model Performance** tab before relying on it for that group.
+- SHAP values describe model associations, not causes. AI-generated or rule-based
+  intervention text is a draft for advisor review, not a validated intervention plan.
 - **LLM-generated recommendations are drafting aids, not vetted advice.**
   They're grounded in the model's own SHAP factors (not invented data), but
   should be reviewed by the advisor before acting on them — treat them like a
