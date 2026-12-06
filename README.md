@@ -200,8 +200,8 @@ student-success-predictor/
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/student-success-predictor.git
-cd student-success-predictor
+git clone https://github.com/nur-alam-analytics/student-success-predictor..git
+cd student-success-predictor.
 
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
@@ -282,7 +282,7 @@ print(result["predicted_status"], result["risk_level"])
 
 ## Deployment
 
-This app is deployed via **Streamlit Community Cloud**.
+The app can be deployed on **Streamlit Community Cloud**. No public demo link is currently listed in this repository.
 
 **Before deploying:** make sure `models/` (the trained artifacts) is committed
 to your repo — the app loads a pre-trained model rather than retraining on
