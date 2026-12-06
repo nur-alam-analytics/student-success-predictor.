@@ -28,7 +28,7 @@ score**, and **AI-generated intervention plans** for teachers.
 
 ## Live Demo
 
-🔗 **[Add your Streamlit Community Cloud URL here after deploying](#deployment)**
+No public hosted demo is currently published. Follow the local installation and usage instructions below to run the app.
 
 ## Table of Contents
 
